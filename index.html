@@ -34,8 +34,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center space-x-3">
-                    <!-- Logotipo Oficial con borde blanco -->
-                    <img src="Logo.png" alt="Capacitación Técnica Logo" class="w-11 h-11 rounded-full border-2 border-white object-cover shadow-lg shadow-blue-900/40">
+                    <!-- Logotipo Oficial Circular (Azul corporativo) -->
+                    <div class="w-11 h-11 bg-[#0f2744] border-2 border-blue-500 rounded-full flex items-center justify-center shadow-lg shadow-blue-900/40">
+                        <i class="fa-solid fa-pen-ruler text-blue-400 text-lg"></i>
+                    </div>
                     <div>
                         <span class="text-lg font-black tracking-wider uppercase block text-white">Capacitación <span class="text-blue-400">Técnica</span></span>
                         <span class="text-[10px] text-slate-400 block tracking-widest uppercase font-semibold">Querétaro, Qro.</span>
@@ -45,6 +47,7 @@
                 <nav class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-wider text-slate-300">
                     <a href="#inicio" class="hover:text-blue-400 transition">Inicio</a>
                     <a href="#temario" class="hover:text-blue-400 transition">Temario</a>
+                    <a href="#simulador" class="hover:text-blue-400 transition">Simulador</a>
                     <a href="#empresas" class="hover:text-blue-400 transition">Cursos Empresas</a>
                     <a href="#inscripcion" class="hover:text-blue-400 transition">Inscripción</a>
                 </nav>
@@ -57,7 +60,7 @@
     </header>
 
     <!-- Hero Section con fondo fotográfico sutil de CNC -->
-    <section id="inicio" class="relative pt-24 pb-20 md:pt-28 md:pb-32 bg-gradient-to-b from-[#0a192f] via-[#0f2744] to-[#0b1329] overflow-hidden">
+    <section id="inicio" class="relative pt-32 pb-20 md:pt-44 md:pb-32 bg-gradient-to-b from-[#0a192f] via-[#0f2744] to-[#0b1329] overflow-hidden">
         <!-- Imagen de Fondo CNC con capa oscura -->
         <div class="absolute inset-0 z-0 opacity-20">
             <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=1920&auto=format&fit=crop" alt="Fondo Maquinado CNC" class="w-full h-full object-cover">
@@ -92,16 +95,16 @@
                     </div>
                 </div>
 
-                <!-- Tarjeta Destacada con Imagen Integrada (Imagen.jpg) -->
-                <div class="bg-gradient-to-br from-[#112240] to-[#0a192f] rounded-3xl border border-blue-500/30 shadow-2xl overflow-hidden">
-                   <div class="h-80 overflow-hidden relative">
-                       <img src="Foto.png" alt="Operador CNC Capacitación Técnica" class="w-full h-full object-cover object-center">
+                <!-- Tarjeta Destacada con Imagen Integrada -->
+                <div class="bg-gradient-to-br from-[#112240] to-[#0a192f] rounded-3xl border border-blue-500/30 shadow-2xl overflow-hidden relative">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?q=80&w=1000&auto=format&fit=crop" alt="Centro de Maquinado CNC" class="w-full h-full object-cover">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#112240] to-transparent"></div>
-                        <div class="absolute top-4 right-4 bg-blue-600 text-white font-black text-xs uppercase tracking-widest px-3 py-1.5 rounded-full shadow-lg z-10">
+                        <div class="absolute top-4 right-4 bg-blue-600 text-white font-black text-xs uppercase tracking-widest py-1.5 px-4 rounded-full shadow-lg">
                             Cupo Limitado (Máx. 6 personas)
                         </div>
                     </div>
-                    <div class="p-8 pt-0 -mt-10 relative z-10">
+                    <div class="p-8 pt-2">
                         <h3 class="text-2xl font-black text-white uppercase mb-4">Metodología Práctica</h3>
                         <ul class="space-y-4 text-sm text-slate-300 mb-6">
                             <li class="flex items-start">
@@ -110,9 +113,17 @@
                             </li>
                             <li class="flex items-start">
                                 <i class="fa-solid fa-check text-blue-400 mt-1 mr-3"></i>
-                                <span><strong>Casos Reales:</strong> Prácticas directas en centros de maquinado (como equipos HAAS) y simulación profesional.</span>
+                                <span><strong>Casos Reales:</strong> Prácticas directas en centros de maquinado (como equipos HAAS).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-blue-400 mt-1 mr-3"></i>
+                                <span><strong>Material Incluido:</strong> Manual impreso personalizado para cada participante.</span>
                             </li>
                         </ul>
+                        <div class="p-4 bg-blue-950/50 rounded-xl border border-blue-500/20 text-center">
+                            <span class="block text-xs uppercase font-bold text-blue-300">Atención Personalizada de Ángel Reséndiz</span>
+                            <span class="text-xs text-slate-400">Capacitador Técnico Especializado</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -171,6 +182,7 @@
                     <p class="text-slate-400 text-sm leading-relaxed">
                         Uso de simuladores CNC y software de validación para prevenir errores de coordenadas, simulación previa de trayectorias y verificación de código antes de correrlo en máquina real.
                     </p>
+                    <a href="#simulador" class="inline-flex items-center mt-4 text-sm font-bold text-blue-400 hover:text-blue-300 transition">Probar el simulador <i class="fa-solid fa-arrow-right ml-2"></i></a>
                 </div>
 
                 <!-- Módulo 5 -->
@@ -195,6 +207,25 @@
                     </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+
+    <!-- Simulador CNC integrado -->
+    <section id="simulador" class="py-20 bg-[#0b1329] border-b border-slate-800/80">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-blue-400 font-bold uppercase text-xs tracking-widest block mb-2">Herramienta Gratuita para Alumnos</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white uppercase tracking-wider mb-4">Simulador de Programas CNC</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Escribe tu código G, detecta errores y observa la trayectoria de la herramienta en 3D antes de correr el programa en la máquina real.</p>
+            </div>
+            <div class="flex justify-end mb-3">
+                <button type="button" onclick="simFullscreen()" class="inline-flex items-center px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition">
+                    <i class="fa-solid fa-expand mr-2"></i> Pantalla completa
+                </button>
+            </div>
+            <iframe id="simFrame" title="Simulador CNC" class="w-full rounded-2xl border border-slate-800 bg-[#0b1329]" style="display:block;width:100%;height:960px;border:1px solid #1e293b;border-radius:16px" loading="lazy"></iframe>
+            <p class="text-xs text-slate-500 text-center mt-4">Simulador educativo para fresadora de 3 ejes. Siempre verifica en la máquina con avance reducido y la mano en el paro de emergencia.</p>
         </div>
     </section>
 
@@ -348,6 +379,7 @@
             const knowledge = document.getElementById('studentKnowledge').value;
             const occupation = document.getElementById('studentOccupation').value;
 
+            // Uso de %0A para saltos de línea limpios en WhatsApp Web y App
             const text = `Hola, deseo solicitar mi inscripción al Curso de Operación de CNC en Querétaro.%0A%0A` +
                          `*Nombre:* ${encodeURIComponent(name)}%0A` +
                          `*Teléfono:* ${encodeURIComponent(phone)}%0A` +
@@ -357,6 +389,911 @@
             
             window.open(`https://wa.me/524421791648?text=${text}`, '_blank');
         }
+    </script>
+
+    <!-- Código del simulador (se carga dentro del iframe para no mezclar estilos) -->
+    <script type="text/html" id="simSource"><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador CNC | Capacitación Técnica</title>
+<style>
+:root{
+  --bg:#0b1329;--panel:#0f1e38;--panel2:#132a4a;--line:#1e3557;--text:#e6ebf0;--muted:#94a3b8;
+  --accent:#3b82f6;--accent2:#60a5fa;--ok:#34d399;--err:#f87171;--warn:#fbbf24;--info:#60a5fa;
+  --feed:#22d3ee;--rapid:#ff6b4a;--mono:Consolas,"Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#141a21,#10151b)}
+header .logo{width:34px;height:34px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#1a1100;font-weight:800;font-size:15px}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+header .sp{flex:1}
+main{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:16px;padding:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.card-h h2{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:600}
+.left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.btn{background:#16294a;border:1px solid #24406a;border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#1d3560}
+.btn.pri{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.btn.pri:hover{background:var(--accent2)}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.on{background:#172554;border-color:var(--accent);color:var(--accent2)}
+select{background:#16294a;border:1px solid #24406a;border-radius:8px;padding:5px 8px}
+/* editor */
+.editor{position:relative;display:flex;height:430px;font-family:var(--mono);font-size:13.5px;line-height:20px;background:#070d1d}
+.gutter{width:44px;flex:none;overflow:hidden;text-align:right;color:#56616e;padding:8px 8px 8px 0;user-select:none;border-right:1px solid var(--line);background:#0a1428}
+.gutter div{height:20px}
+.gutter .e{color:var(--err);font-weight:700}
+.gutter .w{color:var(--warn);font-weight:700}
+.code-wrap{position:relative;flex:1;min-width:0}
+.hl{position:absolute;left:0;right:0;height:20px;background:rgba(59,130,246,.20);border-left:3px solid var(--accent);pointer-events:none;display:none}
+textarea#code{position:absolute;inset:0;width:100%;height:100%;resize:none;border:0;outline:0;background:transparent;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:20px;white-space:pre;overflow:auto;color:#dfe7ee;tab-size:4}
+.ed-foot{display:flex;gap:8px;padding:8px 10px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.msgs{max-height:190px;overflow:auto;padding:6px 0}
+.msg{display:flex;gap:8px;padding:5px 12px;cursor:pointer;font-size:13px;align-items:flex-start}
+.msg:hover{background:#1f2730}
+.msg .tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;flex:none;margin-top:1px}
+.msg .ln{color:var(--muted);font-family:var(--mono);flex:none;min-width:58px}
+.tag.error{background:rgba(255,93,93,.18);color:var(--err)}
+.tag.warn{background:rgba(255,197,61,.16);color:var(--warn)}
+.tag.info{background:rgba(108,182,255,.15);color:var(--info)}
+.tag.ok{background:rgba(62,207,142,.15);color:var(--ok)}
+.counts{margin-left:auto;display:flex;gap:6px}
+details{border-top:1px solid var(--line)}
+details summary{padding:9px 12px;cursor:pointer;color:var(--muted);font-size:13px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:4px 12px 12px}
+.settings label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.settings input,.settings select{background:#070d1d;border:1px solid #34404d;border-radius:6px;padding:5px 7px;width:100%}
+.settings .full{grid-column:1/-1}
+.ref{padding:2px 12px 12px;font-size:12.5px;color:#c3ccd5;columns:2;column-gap:18px}
+.ref div{break-inside:avoid;margin-bottom:3px}
+.ref b{font-family:var(--mono);color:var(--accent2);display:inline-block;min-width:62px}
+/* viewport */
+.view{position:relative;flex:1;min-height:420px;background:radial-gradient(ellipse at 50% 35%,#13284a,#070d1d)}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas#cv:active{cursor:grabbing}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;font-size:12px;color:var(--muted);background:rgba(14,18,23,.7);padding:5px 10px;border-radius:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.hint{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:#66717d;background:rgba(14,18,23,.7);padding:5px 9px;border-radius:8px}
+.dro{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.axis{background:#050a16;border:1px solid #2a343f;border-radius:8px;padding:6px 10px;display:flex;align-items:baseline;gap:8px}
+.axis span{color:var(--muted);font-weight:700}
+.axis b{font-family:var(--mono);font-size:20px;color:#7dffb2;margin-left:auto;font-weight:500;letter-spacing:.5px}
+.state{font-family:var(--mono);font-size:12.5px;color:#c3ccd5;line-height:1.55;background:#050a16;border:1px solid #2a343f;border-radius:8px;padding:5px 10px}
+.state em{font-style:normal;color:var(--accent2)}
+.timeline{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.timeline input[type=range]{flex:1;accent-color:var(--accent)}
+.timeline .t{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ctrl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.views{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);cursor:pointer}
+footer{padding:4px 18px 16px;color:#5f6a76;font-size:12px;text-align:center}
+@media (max-width:520px){.dro{gap:6px;padding:8px}.axis{padding:5px 7px}.axis b{font-size:14px!important}.card-h{gap:6px}}
+@media (max-width:900px){
+  main{grid-template-columns:1fr}
+  .editor{height:300px}
+  .view{min-height:360px}
+  .dro{grid-template-columns:repeat(3,1fr)}
+  .dro .state{grid-column:1/-1}
+  .axis b{font-size:16px}
+  .ref{columns:1}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="left">
+    <div class="card">
+      <div class="card-h">
+        <h2>Programa</h2>
+        <select id="exSel" title="Programas de ejemplo">
+          <option value="">Ejemplos…</option>
+          <option value="contorno">1 · Contorno recto (G00/G01)</option>
+          <option value="arcos">2 · Arcos (G02/G03)</option>
+          <option value="barrenos">3 · Barrenado (G81/G83)</option>
+          <option value="errores">4 · Ejercicio: encuentra los errores</option>
+        </select>
+        <span style="flex:1"></span>
+        <button class="btn sm" id="btnOpen" title="Abrir archivo .nc / .txt">Abrir</button>
+        <button class="btn sm" id="btnSave" title="Descargar programa">Descargar</button>
+        <input type="file" id="fileIn" accept=".nc,.txt,.tap,.gcode,.ngc,.cnc" hidden>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter"></div>
+        <div class="code-wrap">
+          <div class="hl" id="hl"></div>
+          <textarea id="code" spellcheck="false" wrap="off" autocapitalize="characters"></textarea>
+        </div>
+      </div>
+      <div class="card-h" style="border-top:1px solid var(--line)">
+        <h2>Verificación</h2>
+        <div class="counts" id="counts"></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <details>
+        <summary>⚙ Material y herramientas</summary>
+        <div class="settings">
+          <label>Largo X (mm)<input id="stX" type="number" value="100" min="1"></label>
+          <label>Ancho Y (mm)<input id="stY" type="number" value="80" min="1"></label>
+          <label>Espesor Z (mm)<input id="stZ" type="number" value="20" min="1"></label>
+          <label>Cero pieza (G54)
+            <select id="stOrigin">
+              <option value="ll">Esquina inf. izquierda, cara superior</option>
+              <option value="c">Centro, cara superior</option>
+            </select>
+          </label>
+          <label class="full">Diámetros de herramienta (mm)<input id="tools" value="T1=10, T2=8, T3=6, T4=12"></label>
+          <label>Avance rápido G00 (mm/min)<input id="rapidRate" type="number" value="10000" min="100"></label>
+        </div>
+      </details>
+      <details>
+        <summary>📘 Códigos soportados</summary>
+        <div class="ref">
+          <div><b>G00</b>Posicionamiento rápido</div>
+          <div><b>G01</b>Interpolación lineal (requiere F)</div>
+          <div><b>G02/G03</b>Arco horario / antihorario (R o I,J)</div>
+          <div><b>G04 P</b>Pausa (segundos)</div>
+          <div><b>G17</b>Plano XY</div>
+          <div><b>G20/G21</b>Pulgadas / milímetros</div>
+          <div><b>G28</b>Regreso a home</div>
+          <div><b>G40-42</b>Compensación (no se simula)</div>
+          <div><b>G43 H</b>Compensación de longitud</div>
+          <div><b>G54-59</b>Sistema de coordenadas</div>
+          <div><b>G73/G83</b>Barrenado con picoteo (Q)</div>
+          <div><b>G81/G82</b>Barrenado simple / con pausa</div>
+          <div><b>G84</b>Machuelado</div>
+          <div><b>G85/G89</b>Rimado / mandrinado</div>
+          <div><b>G80</b>Cancela ciclo fijo</div>
+          <div><b>G90/G91</b>Absoluto / incremental</div>
+          <div><b>G98/G99</b>Retorno a nivel inicial / R</div>
+          <div><b>M03/M04/M05</b>Husillo CW / CCW / paro</div>
+          <div><b>M06 T</b>Cambio de herramienta</div>
+          <div><b>M08/M09</b>Refrigerante on / off</div>
+          <div><b>M00/M01</b>Paro / paro opcional</div>
+          <div><b>M30</b>Fin de programa</div>
+          <div><b>( ) ;</b>Comentarios</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="ctrl">
+        <button class="btn pri" id="btnPlay">▶ Simular</button>
+        <button class="btn" id="btnStep" title="Ejecutar una línea">⏭ Línea</button>
+        <button class="btn" id="btnReset" title="Reiniciar">⟲ Reiniciar</button>
+        <button class="btn" id="btnEnd" title="Ir al final">⏩ Final</button>
+        <select id="speed" title="Velocidad de simulación">
+          <option value="1">x1 (tiempo real)</option>
+          <option value="2">x2</option>
+          <option value="5">x5</option>
+          <option value="10" selected>x10</option>
+          <option value="25">x25</option>
+          <option value="50">x50</option>
+          <option value="100">x100</option>
+        </select>
+      </div>
+      <div class="views">
+        <button class="btn sm on" data-view="iso">Isométrica</button>
+        <button class="btn sm" data-view="top">Superior</button>
+        <button class="btn sm" data-view="front">Frontal</button>
+        <button class="btn sm" data-view="side">Lateral</button>
+        <button class="btn sm" id="btnFit" title="Ajustar a la pantalla">⤢</button>
+      </div>
+    </div>
+    <div class="card-h" style="background:var(--panel);gap:16px">
+      <label class="chk"><input type="checkbox" id="optAll" checked> Trayectoria completa</label>
+      <label class="chk"><input type="checkbox" id="optStock" checked> Material</label>
+      <label class="chk"><input type="checkbox" id="optRapid" checked> Rápidos</label>
+    </div>
+    <div class="view" id="view">
+      <canvas id="cv"></canvas>
+      <div class="legend"><span><i style="border-color:var(--feed)"></i>Corte (G01/G02/G03)</span><span><i style="border-color:var(--rapid);border-top-style:dashed"></i>Rápido (G00)</span></div>
+      <div class="hint">Arrastra: girar · Rueda: zoom · Shift/clic der.: mover</div>
+    </div>
+    <div class="timeline">
+      <span class="t" id="tNow">00:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0">
+      <span class="t" id="tTot">00:00</span>
+    </div>
+    <div class="dro">
+      <div class="axis"><span>X</span><b id="dX">0.000</b></div>
+      <div class="axis"><span>Y</span><b id="dY">0.000</b></div>
+      <div class="axis"><span>Z</span><b id="dZ">0.000</b></div>
+      <div class="state" id="dState">—</div>
+    </div>
+  </section>
+</main>
+
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ===================== EJEMPLOS ===================== */
+const EX = {
+contorno:`%
+O0001 (CONTORNO RECTO)
+(MATERIAL 100 X 80 X 20 - CERO EN ESQUINA INFERIOR IZQUIERDA, CARA SUPERIOR)
+G21 G17 G40 G49 G80 G90
+T1 M06 (CORTADOR 10 MM)
+G54 G00 X10. Y10.
+S1500 M03
+G43 H01 Z25. M08
+Z2.
+(PRIMERA PASADA)
+G01 Z-3. F150.
+X90. F300.
+Y70.
+X10.
+Y10.
+(SEGUNDA PASADA)
+Z-6. F150.
+X90. F300.
+Y70.
+X10.
+Y10.
+G00 Z25. M09
+M05
+G28 G91 Z0.
+G90
+M30
+%`,
+arcos:`%
+O0002 (CONTORNO CON ARCOS G02/G03)
+(MATERIAL 100 X 80 X 20 - CERO EN ESQUINA INFERIOR IZQUIERDA)
+G21 G17 G40 G49 G80 G90
+T1 M06 (CORTADOR 10 MM)
+G54 G00 X25. Y10.
+S2000 M03
+G43 H01 Z25. M08
+Z2.
+G01 Z-2. F150.
+X75. F400.
+G03 X85. Y20. R10.
+G01 Y60.
+G03 X75. Y70. R10.
+G01 X25.
+G03 X15. Y60. R10.
+G01 Y20.
+G03 X25. Y10. R10.
+G00 Z2.
+(CIRCULO COMPLETO CON I/J)
+X35. Y40.
+G01 Z-4. F150.
+G02 X35. Y40. I15. J0. F300.
+G00 Z25. M09
+M05
+G28 G91 Z0.
+G90
+M30
+%`,
+barrenos:`%
+O0003 (BARRENADO G81 Y G83)
+(MATERIAL 100 X 80 X 20)
+G21 G17 G40 G49 G80 G90
+T2 M06 (BROCA 8 MM)
+G54 G00 X20. Y20.
+S1200 M03
+G43 H02 Z25. M08
+(G81: BARRENADO SIMPLE)
+G99 G81 X20. Y20. Z-8. R2. F120.
+X80.
+Y60.
+X20.
+G80
+(G83: BARRENADO CON PICOTEO)
+G98 G83 X50. Y40. Z-21. R2. Q4. F100.
+G80
+G00 Z25. M09
+M05
+G28 G91 Z0.
+G90
+M30
+%`,
+errores:`%
+O0004 (EJERCICIO: ENCUENTRA LOS ERRORES)
+(MATERIAL 100 X 80 X 20)
+G21 G17 G90
+T1 M06 (CORTADOR 10 MM)
+G00 X20. Y20.
+G43 H01 Z25.
+G00 Z-3.
+G01 X80.
+Y60. F250.
+G02 X20. Y60. R25.
+G01 Y20.
+G00 Z25.
+%`
+};
+
+/* ===================== AJUSTES ===================== */
+const HOME = [0,0,50];
+function num(v,d){ const n=parseFloat(v); return isFinite(n)?n:d; }
+function readSettings(){
+  const sx=Math.max(1,num($('#stX').value,100)), sy=Math.max(1,num($('#stY').value,80)), sz=Math.max(1,num($('#stZ').value,20));
+  const c = $('#stOrigin').value==='c';
+  const tools={};
+  $('#tools').value.replace(/T\s*(\d+)\s*=\s*([\d.]+)/gi,(_,t,d)=>{tools[+t]=+d;});
+  return { sx,sy,sz, x0:c?-sx/2:0, y0:c?-sy/2:0, tools, rapid:Math.max(100,num($('#rapidRate').value,10000)) };
+}
+
+/* ===================== INTÉRPRETE DE CÓDIGO G ===================== */
+const CYCLES = new Set([73,81,82,83,84,85,86,89]);
+function fmtG(n){ return 'G'+(n<10?'0':'')+n; }
+
+function parseProgram(text, S){
+  const lines = text.split(/\r?\n/);
+  const segs=[], msgs=[], once=new Set(), errLines={};
+  const add=(line,level,msg,key)=>{
+    if(key){ if(once.has(key)) return; once.add(key); }
+    msgs.push({line,level,msg});
+    if(line){ if(level==='error') errLines[line]='e'; else if(level==='warn' && errLines[line]!=='e') errLines[line]='w'; }
+  };
+  const st = {pos:HOME.slice(), abs:true, inch:false, motion:0, feed:0, speed:0, spindle:'OFF', coolant:false,
+              tool:0, next:null, toolDia:10, retInit:true, cyc:{R:null,Z:null,Q:null,P:0}, cycInitZ:HOME[2], ended:false, endLine:0};
+  let sawEnd=false, firstLine=0;
+
+  const snapshot=()=>({
+    modal:`${st.motion===80||CYCLES.has(st.motion)?fmtG(st.motion):fmtG(st.motion)} ${st.abs?'G90':'G91'} ${st.inch?'G20':'G21'}`,
+    inch:st.inch, feed:st.feed, speed:st.speed, spindle:st.spindle, coolant:st.coolant, tool:st.tool, toolDia:st.toolDia
+  });
+  const inStock=(x,y,r)=> x>S.x0-r && x<S.x0+S.sx+r && y>S.y0-r && y<S.y0+S.sy+r;
+
+  function move(a,b,rapid,line,state,feedMM){
+    const len=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+    const rate=(rapid?S.rapid:Math.max(feedMM||0,1))/60;
+    segs.push({a:a.slice(),b:b.slice(),rapid,line,len,time:len/rate,state});
+    // verificaciones de seguridad
+    const r=state.toolDia/2;
+    if(len>1e-9){
+      const n=Math.min(60,Math.ceil(len/1)+1);
+      let inMat=false, below=false;
+      for(let k=0;k<=n;k++){
+        const f=k/n, x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f, z=a[2]+(b[2]-a[2])*f;
+        if(inStock(x,y,r*0.98)){
+          if(z<-1e-3) inMat=true;
+          if(z<-S.sz-1e-3) below=true;
+        }
+      }
+      const goesDown=b[2]<a[2]-1e-6, movesXY=Math.hypot(b[0]-a[0],b[1]-a[1])>1e-6;
+      if(rapid && inMat && (goesDown||movesXY)) add(line,'error','Movimiento rápido G00 dentro del material: ¡riesgo de choque! Usa G01 con avance para entrar al material.');
+      if(below) add(line,'warn',`La herramienta baja por debajo de la pieza (espesor ${S.sz} mm). Verifica paralelas o placa de sacrificio.`,'below'+line);
+      if(!rapid && inMat && st.spindle==='OFF') add(line,'error','Corte con el husillo apagado (falta M03/M04 antes de cortar).','spoff');
+    }
+    st.pos=b.slice();
+  }
+  function marker(line,state){ segs.push({a:st.pos.slice(),b:st.pos.slice(),rapid:true,line,len:0,time:0,state}); }
+
+  for(let i=0;i<lines.length;i++){
+    const ln=i+1;
+    if(st.ended) break;
+    let s=lines[i];
+    s=s.replace(/\([^)]*\)/g,' ');
+    if(s.includes('(')){ add(ln,'warn','Comentario sin cerrar: falta ")"'); s=s.replace(/\(.*$/,''); }
+    if(s.includes(')')){ add(ln,'warn','Paréntesis ")" sin abrir'); s=s.replace(/\)/g,' '); }
+    s=s.replace(/;.*$/,'').trim().toUpperCase();
+    if(!s || s==='%') continue;
+    if(s[0]==='/') s=s.slice(1);
+    if(!firstLine) firstLine=ln;
+
+    const words=[];
+    const rest=s.replace(/([A-Z])\s*([-+]?(?:\d+\.?\d*|\.\d+))/g,(m,l,v)=>{words.push([l,parseFloat(v)]);return ' ';});
+    if(rest.trim()) add(ln,'error',`No se reconoce: "${rest.trim()}"`);
+
+    const G=[], M=[], v={};
+    for(const [l,val] of words){
+      if(l==='G') G.push(val);
+      else if(l==='M') M.push(val);
+      else { if(l in v && !'NO'.includes(l)) add(ln,'warn',`La letra ${l} aparece dos veces en el bloque`); v[l]=val; }
+    }
+    if('O' in v && Object.keys(v).length===1 && !G.length && !M.length) continue;
+    for(const ax of ['A','B','C']) if(ax in v) add(ln,'warn',`Eje rotativo ${ax} no se simula`,'rot'+ax);
+    if('E' in v) add(ln,'info','La letra E no se usa en fresado ISO; se ignora','E');
+
+    let dwell=false, home=false, cycleStart=false;
+    for(const gRaw of G){
+      const g=Math.round(gRaw*10)/10;
+      if([0,1,2,3].includes(g)) st.motion=g;
+      else if(g===4) dwell=true;
+      else if(g===17){}
+      else if(g===18||g===19) add(ln,'warn','Solo se simula el plano XY (G17)','plane');
+      else if(g===20) st.inch=true;
+      else if(g===21) st.inch=false;
+      else if(g===28) home=true;
+      else if(g===40){}
+      else if(g===41||g===42) add(ln,'info','Compensación de radio G41/G42 no se simula: se dibuja la trayectoria del centro de la herramienta','comp');
+      else if(g===43||g===49||g===94||g===15||g===69||g===50||g===64||g===61||g===187) {}
+      else if(g>=54&&g<=59) {}
+      else if(g===53) add(ln,'info','G53 (coordenadas de máquina) se simula como coordenadas de pieza','g53');
+      else if(g===80){ st.motion=80; }
+      else if(CYCLES.has(g)){ st.motion=g; cycleStart=true; }
+      else if(g===90) st.abs=true;
+      else if(g===91) st.abs=false;
+      else if(g===98) st.retInit=true;
+      else if(g===99) st.retInit=false;
+      else add(ln,'warn',`${fmtG(g)} no está soportado por el simulador`);
+    }
+    const u=st.inch?25.4:1;
+    if('F' in v){ if(v.F<=0) add(ln,'error','El avance F debe ser mayor que cero'); st.feed=v.F; st.feedMM=v.F*u; }
+    if('S' in v){ st.speed=v.S; }
+    if('T' in v){ st.next=v.T; }
+
+    for(const m of M){
+      if(m===3||m===4){ st.spindle=m===3?'CW':'CCW'; if(!st.speed) add(ln,'warn','Husillo encendido sin velocidad S'); }
+      else if(m===5) st.spindle='OFF';
+      else if(m===6){
+        if(st.next==null) add(ln,'error','M06 sin número de herramienta T');
+        else { st.tool=st.next; const d=S.tools[st.tool];
+          if(d) st.toolDia=d; else { st.toolDia=10; add(ln,'info',`T${st.tool} no tiene diámetro en Ajustes; se usa 10 mm`,'tdia'+st.tool); } }
+        if(st.spindle!=='OFF') add(ln,'info','Cambio de herramienta con husillo encendido (la máquina lo detiene automáticamente)','m6sp');
+      }
+      else if(m===8) st.coolant=true;
+      else if(m===9) st.coolant=false;
+      else if(m===0||m===1) add(ln,'info',m===0?'M00: paro de programa (en la máquina presiona Inicio de ciclo para continuar)':'M01: paro opcional');
+      else if(m===30||m===2){ st.ended=true; st.endLine=ln; sawEnd=true; }
+      else if(m===97||m===98||m===99) add(ln,'warn',`M${m} (subprogramas) no se simula`);
+      else add(ln,'info',`M${String(m).padStart(2,'0')} se ignora en el simulador`);
+    }
+    const state=snapshot();
+    const before=segs.length;
+    const hasXYZ=('X' in v)||('Y' in v)||('Z' in v);
+    const tgt=()=>{ const p=st.pos.slice(); ['X','Y','Z'].forEach((a,k)=>{ if(a in v){ const val=v[a]*u; p[k]=st.abs?val:p[k]+val; } }); return p; };
+
+    if(dwell){
+      const p=v.P||0; segs.push({a:st.pos.slice(),b:st.pos.slice(),rapid:false,line:ln,len:0,time:p,state});
+    } else if(home){
+      const p=st.pos.slice(); const axes=['X','Y','Z'].filter(a=>a in v); const all=!axes.length;
+      // primero Z, luego XY
+      if(all||('Z' in v)){ const q=p.slice(); q[2]=HOME[2]; move(p,q,true,ln,state); }
+      if(all||('X' in v)||('Y' in v)){ const q=st.pos.slice(); if(all||'X' in v) q[0]=HOME[0]; if(all||'Y' in v) q[1]=HOME[1]; move(st.pos,q,true,ln,state); }
+    } else if(st.motion===0 && hasXYZ){
+      move(st.pos,tgt(),true,ln,state);
+    } else if(st.motion===1 && hasXYZ){
+      if(!st.feed) add(ln,'error','G01 sin avance F: la máquina marcará alarma. Agrega F (ej. F200.)');
+      move(st.pos,tgt(),false,ln,state,st.feedMM||100);
+    } else if((st.motion===2||st.motion===3) && (hasXYZ||'I' in v||'J' in v||'R' in v)){
+      if(!st.feed) add(ln,'error',`${fmtG(st.motion)} sin avance F: la máquina marcará alarma`);
+      const a=st.pos.slice(), b=tgt(), cw=st.motion===2; let cx,cy,ok=true;
+      if('R' in v){
+        const r=v.R*u, dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy);
+        if(d<1e-6){ add(ln,'error','Con R no se puede hacer un círculo completo; usa I y J'); ok=false; }
+        else if(d>2*Math.abs(r)+1e-4){ add(ln,'error',`Radio R${v.R} demasiado pequeño: la distancia entre puntos es ${(d/u).toFixed(3)}, el radio mínimo posible es ${(d/u/2).toFixed(3)}`); ok=false; }
+        else { const h=Math.sqrt(Math.max(0,r*r-d*d/4)), mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, ux=dx/d, uy=dy/d;
+          const sg=(cw?-1:1)*(r>0?1:-1); cx=mx+sg*h*(-uy); cy=my+sg*h*ux; }
+      } else if(('I' in v)||('J' in v)){
+        cx=a[0]+(v.I||0)*u; cy=a[1]+(v.J||0)*u;
+        const r1=Math.hypot(a[0]-cx,a[1]-cy), r2=Math.hypot(b[0]-cx,b[1]-cy);
+        if(r1<1e-6){ add(ln,'error','Radio cero: revisa I/J'); ok=false; }
+        else if(Math.abs(r1-r2)>0.05) add(ln,'warn',`El punto final no está sobre el arco (diferencia de radio ${(Math.abs(r1-r2)/u).toFixed(3)})`);
+      } else { add(ln,'error',`${fmtG(st.motion)} requiere R o I/J`); ok=false; }
+      if(ok){
+        const r=Math.hypot(a[0]-cx,a[1]-cy);
+        const a1=Math.atan2(a[1]-cy,a[0]-cx), a2=Math.atan2(b[1]-cy,b[0]-cx);
+        let sw=cw?a1-a2:a2-a1;
+        while(sw<=1e-9) sw+=Math.PI*2;
+        while(sw>Math.PI*2+1e-9) sw-=Math.PI*2;
+        if(Math.hypot(b[0]-a[0],b[1]-a[1])<1e-6 && !('R' in v)) sw=Math.PI*2;
+        const n=Math.min(720,Math.max(8,Math.ceil(sw*r/0.4)));
+        let p=a;
+        for(let k=1;k<=n;k++){
+          const f=k/n, ang=a1+(cw?-1:1)*sw*f;
+          const q=k===n?b:[cx+r*Math.cos(ang), cy+r*Math.sin(ang), a[2]+(b[2]-a[2])*f];
+          move(p,q,false,ln,state,st.feedMM||100); p=q;
+        }
+      } else if(hasXYZ){ st.pos=b; }
+    } else if(CYCLES.has(st.motion)){
+      if(cycleStart) st.cycInitZ=st.pos[2];
+      if('R' in v) st.cyc.R=v.R*u;
+      if('Z' in v) st.cyc.Z=v.Z*u;
+      if('Q' in v) st.cyc.Q=Math.abs(v.Q*u);
+      if('P' in v) st.cyc.P=v.P;
+      if(('X' in v)||('Y' in v)||cycleStart){
+        const g=st.motion, init=st.cycInitZ;
+        if(st.cyc.Z==null||st.cyc.R==null){ add(ln,'error',`${fmtG(g)} requiere Z (profundidad) y R (plano de retorno)`); }
+        else {
+          if(!st.feed) add(ln,'error',`${fmtG(g)} sin avance F`);
+          const Rz=st.abs?st.cyc.R:init+st.cyc.R, Zd=st.abs?st.cyc.Z:Rz+st.cyc.Z;
+          if(Zd>Rz) add(ln,'error','La profundidad Z está por encima del plano R');
+          const x=('X' in v)?(st.abs?v.X*u:st.pos[0]+v.X*u):st.pos[0];
+          const y=('Y' in v)?(st.abs?v.Y*u:st.pos[1]+v.Y*u):st.pos[1];
+          const F=st.feedMM||100;
+          move(st.pos,[x,y,st.pos[2]],true,ln,state);
+          move(st.pos,[x,y,Rz],true,ln,state);
+          let peck=(g===83||g===73);
+          if(peck && !st.cyc.Q){ add(ln,'error',`${fmtG(g)} requiere Q (profundidad de cada picoteo)`); peck=false; }
+          if(peck){
+            let d=Rz;
+            while(d>Zd+1e-6){
+              const nd=Math.max(d-st.cyc.Q,Zd);
+              const startZ = d===Rz ? Rz : d+0.5;
+              if(d!==Rz) move(st.pos,[x,y,startZ],true,ln,state);
+              move(st.pos,[x,y,nd],false,ln,state,F);
+              d=nd;
+              if(d>Zd+1e-6) move(st.pos,[x,y,g===83?Rz:d+0.5],true,ln,state);
+              if(g===73 && d>Zd+1e-6) st.pos=[x,y,d+0.5];
+            }
+          } else {
+            move(st.pos,[x,y,Zd],false,ln,state,F);
+          }
+          if(g===82||g===89){ segs.push({a:st.pos.slice(),b:st.pos.slice(),rapid:false,line:ln,len:0,time:st.cyc.P||0,state}); }
+          const ret=st.retInit?Math.max(init,Rz):Rz;
+          const feedOut=(g===84||g===85||g===89);
+          if(g===84 && st.spindle==='OFF') add(ln,'error','Machuelado G84 con husillo apagado');
+          move(st.pos,[x,y,Rz],!feedOut,ln,state,F);
+          if(ret>Rz) move(st.pos,[x,y,ret],true,ln,state);
+        }
+      }
+    } else if(st.motion===80 && hasXYZ){
+      add(ln,'warn','Hay coordenadas pero no hay movimiento activo después de G80: agrega G00 o G01');
+    }
+    if(segs.length===before) marker(ln,state);
+  }
+  if(!sawEnd) add(0,'warn','El programa no termina con M30 (o M02).');
+  if(st.ended && st.endLine){
+    const after=lines.slice(st.endLine).some(l=>l.replace(/\([^)]*\)/g,'').replace(/;.*$/,'').trim().replace('%','')!=='');
+    if(after) add(st.endLine,'info','Las líneas después de M30 no se ejecutan');
+  }
+  // tiempos acumulados
+  let t=0; for(const s of segs){ s.t0=t; t+=s.time; }
+  let cut=0, rap=0; for(const s of segs){ if(s.rapid) rap+=s.len; else cut+=s.len; }
+  return {segs,msgs,errLines,total:t,cut,rap};
+}
+
+/* ===================== MATERIAL (MAPA DE ALTURAS) ===================== */
+const HM = {};
+function hmInit(S){
+  const c=Math.max(S.sx,S.sy)/260;
+  HM.c=c; HM.nx=Math.ceil(S.sx/c); HM.ny=Math.ceil(S.sy/c);
+  HM.x0=S.x0; HM.y0=S.y0; HM.sz=S.sz;
+  HM.h=new Float32Array(HM.nx*HM.ny);
+  HM.noise=new Int8Array(HM.nx*HM.ny); for(let i=0;i<HM.noise.length;i++) HM.noise[i]=(Math.random()*10-5)|0;
+  HM.cv=document.createElement('canvas'); HM.cv.width=HM.nx; HM.cv.height=HM.ny;
+  HM.ctx=HM.cv.getContext('2d'); HM.img=HM.ctx.createImageData(HM.nx,HM.ny);
+  HM.dirty=true; hmPaint();
+}
+function hmReset(){ HM.h.fill(0); HM.dirty=true; }
+function stamp(x,y,z,r){
+  if(z>=-1e-4) return;
+  const c=HM.c, i0=Math.max(0,Math.floor((x-r-HM.x0)/c)), i1=Math.min(HM.nx-1,Math.floor((x+r-HM.x0)/c));
+  const j0=Math.max(0,Math.floor((y-r-HM.y0)/c)), j1=Math.min(HM.ny-1,Math.floor((y+r-HM.y0)/c));
+  const r2=r*r;
+  for(let j=j0;j<=j1;j++){ const cy=HM.y0+(j+.5)*c-y, row=j*HM.nx;
+    for(let i=i0;i<=i1;i++){ const cx=HM.x0+(i+.5)*c-x; if(cx*cx+cy*cy<=r2){ const k=row+i; if(HM.h[k]>z){ HM.h[k]=z; HM.dirty=true; } } } }
+}
+function stampSeg(a,b,r){
+  if(a[2]>=0 && b[2]>=0) return;
+  const d=Math.hypot(b[0]-a[0],b[1]-a[1]); const n=Math.max(1,Math.ceil(d/(HM.c*0.6)));
+  for(let k=0;k<=n;k++){ const f=k/n; stamp(a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f, r); }
+}
+function hmPaint(){
+  if(!HM.dirty) return; HM.dirty=false;
+  const D=HM.img.data, n=HM.nx*HM.ny, sz=HM.sz;
+  for(let k=0;k<n;k++){
+    const depth=-HM.h[k], o=k*4, nz=HM.noise[k];
+    if(depth<=1e-4){ D[o]=196+nz; D[o+1]=202+nz; D[o+2]=210+nz; D[o+3]=255; }
+    else if(depth>=sz-1e-3){ D[o+3]=0; }
+    else { const t=Math.pow(depth/sz,0.75);
+      D[o]=150+(28-150)*t+nz; D[o+1]=178+(58-178)*t+nz; D[o+2]=212+(104-212)*t+nz; D[o+3]=255; }
+  }
+  HM.ctx.putImageData(HM.img,0,0);
+}
+
+/* ===================== VISTA 3D ===================== */
+const cv=$('#cv'), ctx=cv.getContext('2d');
+const VIEWS={iso:{yaw:-0.62,pitch:0.62}, top:{yaw:0,pitch:Math.PI/2}, front:{yaw:0,pitch:0}, side:{yaw:-Math.PI/2,pitch:0}};
+const V={yaw:VIEWS.iso.yaw,pitch:VIEWS.iso.pitch,s:3,ox:0,oy:0,W:0,H:0,dpr:1};
+function trig(){ V.cY=Math.cos(V.yaw); V.sY=Math.sin(V.yaw); V.cP=Math.cos(V.pitch); V.sP=Math.sin(V.pitch); }
+function P(p){ const x1=p[0]*V.cY-p[1]*V.sY, y1=p[0]*V.sY+p[1]*V.cY; return [V.ox+V.s*x1, V.oy-V.s*(p[2]*V.cP+y1*V.sP)]; }
+function resize(){
+  const r=cv.getBoundingClientRect(); V.dpr=window.devicePixelRatio||1;
+  const oW=V.W, oH=V.H; V.W=r.width; V.H=r.height;
+  cv.width=Math.round(r.width*V.dpr); cv.height=Math.round(r.height*V.dpr);
+  if(oW){ V.ox+= (V.W-oW)/2; V.oy+=(V.H-oH)/2; }
+  need=true;
+}
+function fit(){
+  trig();
+  const pts=[]; const S=SET;
+  for(const x of [S.x0,S.x0+S.sx]) for(const y of [S.y0,S.y0+S.sy]) for(const z of [0,-S.sz]) pts.push([x,y,z]);
+  pts.push(HOME, [HOME[0],HOME[1],HOME[2]+45]);
+  if(PR){ const step=Math.max(1,Math.floor(PR.segs.length/2000)); for(let i=0;i<PR.segs.length;i+=step) pts.push(PR.segs[i].b); }
+  const s0=V.s, ox=V.ox, oy=V.oy; V.s=1; V.ox=0; V.oy=0;
+  let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
+  for(const p of pts){ const q=P(p); mnx=Math.min(mnx,q[0]); mxx=Math.max(mxx,q[0]); mny=Math.min(mny,q[1]); mxy=Math.max(mxy,q[1]); }
+  const w=Math.max(mxx-mnx,1), h=Math.max(mxy-mny,1);
+  V.s=Math.min((V.W-60)/w,(V.H-110)/h);
+  V.ox=V.W/2-V.s*(mnx+mxx)/2; V.oy=V.H/2-V.s*(mny+mxy)/2-12;
+  need=true;
+}
+function setView(name){
+  const t=VIEWS[name]; V.yaw=t.yaw; V.pitch=t.pitch;
+  $$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===name)); fit();
+}
+
+function hull(pts){
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];
+  for(const p of pts){ while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }
+  for(let i=pts.length-1;i>=0;i--){ const p=pts[i]; while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
+  up.pop(); lo.pop(); return lo.concat(up);
+}
+function cylinder(c,r,z0,z1,fill,stroke){
+  const N=28, pts=[], bot=[];
+  for(let k=0;k<N;k++){ const a=k/N*Math.PI*2, x=c[0]+r*Math.cos(a), y=c[1]+r*Math.sin(a);
+    const pb=P([x,y,z0]); bot.push(pb); pts.push(pb, P([x,y,z1])); }
+  const h=hull(pts);
+  ctx.beginPath(); h.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath();
+  ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.beginPath(); bot.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.stroke();
+}
+
+function draw(){
+  trig();
+  const d=V.dpr; ctx.setTransform(d,0,0,d,0,0); ctx.clearRect(0,0,V.W,V.H);
+  const S=SET;
+  const X0=S.x0,X1=S.x0+S.sx,Y0=S.y0,Y1=S.y0+S.sy,Zt=0,Zb=-S.sz;
+  const C=[[X0,Y0,Zb],[X1,Y0,Zb],[X1,Y1,Zb],[X0,Y1,Zb],[X0,Y0,Zt],[X1,Y0,Zt],[X1,Y1,Zt],[X0,Y1,Zt]].map(P);
+  const showStock=$('#optStock').checked;
+
+  // grid on table plane
+  ctx.strokeStyle='rgba(120,140,160,.07)'; ctx.lineWidth=1;
+  const g=10, gx0=Math.floor((X0-40)/g)*g, gx1=Math.ceil((X1+40)/g)*g, gy0=Math.floor((Y0-40)/g)*g, gy1=Math.ceil((Y1+40)/g)*g;
+  if(V.sP>0.05){ ctx.beginPath();
+    for(let x=gx0;x<=gx1;x+=g){ const a=P([x,gy0,Zb]),b=P([x,gy1,Zb]); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); }
+    for(let y=gy0;y<=gy1;y+=g){ const a=P([gx0,y,Zb]),b=P([gx1,y,Zb]); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); }
+    ctx.stroke(); }
+
+  if(showStock){
+    // caras laterales
+    const faces=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+    ctx.fillStyle='rgba(150,165,182,.10)';
+    for(const f of faces){ ctx.beginPath(); f.forEach((k,i)=>i?ctx.lineTo(C[k][0],C[k][1]):ctx.moveTo(C[k][0],C[k][1])); ctx.closePath(); ctx.fill(); }
+    // cara superior con material removido
+    if(V.sP>0.02){
+      hmPaint();
+      const c=HM.c, s=V.s;
+      const a=s*V.cY*c*d, cc=-s*V.sY*c*d, e=(V.ox+s*(V.cY*X0-V.sY*Y0))*d;
+      const b=-s*V.sP*V.sY*c*d, dd=-s*V.sP*V.cY*c*d, f=(V.oy-s*V.sP*(V.sY*X0+V.cY*Y0))*d;
+      ctx.save(); ctx.setTransform(a,b,cc,dd,e,f); ctx.imageSmoothingEnabled=true; ctx.drawImage(HM.cv,0,0); ctx.restore();
+      ctx.setTransform(d,0,0,d,0,0);
+    }
+    ctx.strokeStyle='rgba(170,185,200,.55)'; ctx.lineWidth=1;
+    ctx.beginPath();
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{ctx.moveTo(C[i][0],C[i][1]);ctx.lineTo(C[j][0],C[j][1]);});
+    ctx.stroke();
+  }
+  // ejes en el cero pieza
+  const L=Math.max(S.sx,S.sy)*0.18, o=P([0,0,0]);
+  [[[L,0,0],'#ff5d5d','X'],[[0,L,0],'#3ecf8e','Y'],[[0,0,L],'#4da3ff','Z']].forEach(([p,col,t])=>{
+    const q=P(p); if(Math.hypot(q[0]-o[0],q[1]-o[1])<4) return;
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(o[0],o[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+    ctx.fillStyle=col; ctx.font='bold 12px system-ui'; ctx.fillText(t,q[0]+4,q[1]-4);
+  });
+  ctx.fillStyle='#ffb15c'; ctx.beginPath(); ctx.arc(o[0],o[1],3.5,0,7); ctx.fill();
+
+  // trayectorias
+  if(PR){
+    const segs=PR.segs, showR=$('#optRapid').checked;
+    const strokeSet=(from,to,partial,rapid,style,width,dash)=>{
+      ctx.beginPath(); let any=false;
+      for(let i=from;i<to;i++){ const s=segs[i]; if(s.rapid!==rapid||s.len===0) continue;
+        const a=P(s.a), b=P(s.b); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); any=true; }
+      if(partial){ const s=segs[partial.i]; if(s.rapid===rapid && s.len>0){ const a=P(s.a), b=P(partial.p); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); any=true; } }
+      if(!any) return; ctx.setLineDash(dash||[]); ctx.strokeStyle=style; ctx.lineWidth=width; ctx.stroke(); ctx.setLineDash([]);
+    };
+    if($('#optAll').checked){
+      strokeSet(0,segs.length,null,false,'rgba(34,211,238,.28)',1.2);
+      if(showR) strokeSet(0,segs.length,null,true,'rgba(255,107,74,.25)',1,[4,4]);
+    }
+    const partial = (SIM.i<segs.length && SIM.t>0) ? {i:SIM.i,p:curPos()} : null;
+    strokeSet(0,Math.min(SIM.i,segs.length),partial,false,'#22d3ee',2);
+    if(showR) strokeSet(0,Math.min(SIM.i,segs.length),partial,true,'#ff6b4a',1.4,[5,4]);
+  }
+  // herramienta
+  const tp=curPos(), st=curState(), r=(st?st.toolDia:10)/2, Lt=Math.max(30,r*4);
+  cylinder(tp,r,tp[2],tp[2]+Lt,'rgba(255,138,31,.30)','#ff9a3c');
+  cylinder(tp,r*1.7,tp[2]+Lt,tp[2]+Lt+20,'rgba(140,150,165,.35)','#9aa6b4');
+  const tip=P(tp); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(tip[0],tip[1],2.5,0,7); ctx.fill();
+}
+
+/* ===================== SIMULACIÓN ===================== */
+let SET=readSettings(), PR=null, need=true;
+const SIM={i:0,t:0,running:false,last:0};
+function curSeg(){ if(!PR||!PR.segs.length) return null; return PR.segs[Math.min(SIM.i,PR.segs.length-1)]; }
+function curPos(){
+  if(!PR||!PR.segs.length) return HOME.slice();
+  if(SIM.i>=PR.segs.length) return PR.segs[PR.segs.length-1].b.slice();
+  const s=PR.segs[SIM.i]; if(SIM.t<=0) return s.a.slice();
+  const f=s.time>0?Math.min(1,SIM.t/s.time):1;
+  return [s.a[0]+(s.b[0]-s.a[0])*f, s.a[1]+(s.b[1]-s.a[1])*f, s.a[2]+(s.b[2]-s.a[2])*f];
+}
+function activeIdx(){ if(!PR||!PR.segs.length) return -1; if(SIM.i<PR.segs.length && SIM.t>0) return SIM.i; return SIM.i>0?SIM.i-1:-1; }
+function curState(){ const k=activeIdx(); return k>=0?PR.segs[k].state:null; }
+function stampPart(s,t0,t1){
+  if(s.len===0) return;
+  const f0=s.time>0?t0/s.time:0, f1=s.time>0?t1/s.time:1;
+  const L=(f)=>[s.a[0]+(s.b[0]-s.a[0])*f, s.a[1]+(s.b[1]-s.a[1])*f, s.a[2]+(s.b[2]-s.a[2])*f];
+  stampSeg(L(f0),L(f1),s.state.toolDia/2);
+}
+function advance(dt){
+  const segs=PR.segs;
+  while(SIM.i<segs.length){
+    const s=segs[SIM.i], rem=s.time-SIM.t;
+    if(dt>=rem){ stampPart(s,SIM.t,s.time); dt-=rem; SIM.i++; SIM.t=0; }
+    else { stampPart(s,SIM.t,SIM.t+dt); SIM.t+=dt; dt=0; break; }
+  }
+  if(SIM.i>=segs.length) stop();
+}
+function stepLine(){
+  if(!PR||SIM.i>=PR.segs.length) return;
+  stop();
+  const segs=PR.segs, L=segs[SIM.i].line;
+  while(SIM.i<segs.length && segs[SIM.i].line===L){ stampPart(segs[SIM.i],SIM.t,segs[SIM.i].time); SIM.i++; SIM.t=0; }
+  ui(); need=true;
+}
+function seekTo(T){
+  hmReset(); SIM.i=0; SIM.t=0; advance(T); ui(); need=true;
+}
+function play(){
+  if(!PR||!PR.segs.length) return;
+  if(SIM.i>=PR.segs.length) seekTo(0);
+  SIM.running=true; SIM.last=performance.now(); $('#btnPlay').textContent='❚❚ Pausa';
+}
+function stop(){ SIM.running=false; $('#btnPlay').textContent='▶ Simular'; }
+function elapsed(){ if(!PR||!PR.segs.length) return 0; if(SIM.i>=PR.segs.length) return PR.total; return PR.segs[SIM.i].t0+SIM.t; }
+function fmtT(s){ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
+
+/* ===================== INTERFAZ ===================== */
+const code=$('#code'), gutter=$('#gutter'), hl=$('#hl');
+let lastLine=-1;
+function ui(){
+  const p=curPos(), st=curState(), inch=st?st.inch:false, u=inch?25.4:1, dp=inch?4:3;
+  $('#dX').textContent=(p[0]/u).toFixed(dp); $('#dY').textContent=(p[1]/u).toFixed(dp); $('#dZ').textContent=(p[2]/u).toFixed(dp);
+  if(st){
+    $('#dState').innerHTML=`<em>${st.modal}</em> &nbsp;T${st.tool||0} Ø${st.toolDia}<br>F${st.feed||0} &nbsp;S${st.speed||0} &nbsp;Husillo: <em>${st.spindle==='OFF'?'Apagado':st.spindle==='CW'?'M03 ↻':'M04 ↺'}</em> &nbsp;Refrig.: ${st.coolant?'Sí':'No'}`;
+  } else $('#dState').innerHTML='<em>Inicio</em> · presiona ▶ Simular o ⏭ Línea';
+  const k=activeIdx(), line=k>=0?PR.segs[k].line:-1;
+  if(line!==lastLine){ lastLine=line; placeHL(true); }
+  if(PR){ const e=elapsed(); $('#tNow').textContent=fmtT(e); if(!seeking) $('#seek').value=PR.total?Math.round(e/PR.total*1000):0; }
+}
+function placeHL(scroll){
+  if(lastLine<1){ hl.style.display='none'; return; }
+  hl.style.display='block'; const top=8+(lastLine-1)*20;
+  hl.style.top=(top-code.scrollTop)+'px';
+  if(scroll && SIM.running!==undefined){
+    if(top<code.scrollTop+8) code.scrollTop=top-40;
+    else if(top+20>code.scrollTop+code.clientHeight-8) code.scrollTop=top-code.clientHeight+60;
+    hl.style.top=(top-code.scrollTop)+'px'; gutter.scrollTop=code.scrollTop;
+  }
+}
+function renderGutter(){
+  const n=code.value.split('\n').length, el=PR?PR.errLines:{};
+  let h=''; for(let i=1;i<=n;i++){ const c=el[i]; h+=`<div${c?` class="${c}"`:''}>${i}</div>`; }
+  gutter.innerHTML=h+'<div style="height:40px"></div>'; gutter.scrollTop=code.scrollTop;
+}
+function renderMsgs(){
+  const box=$('#msgs'), m=PR.msgs.slice().sort((a,b)=>({error:0,warn:1,info:2}[a.level]-{error:0,warn:1,info:2}[b.level])||a.line-b.line);
+  const ne=m.filter(x=>x.level==='error').length, nw=m.filter(x=>x.level==='warn').length;
+  $('#counts').innerHTML=`<span class="tag ${ne?'error':'ok'}">${ne} errores</span><span class="tag ${nw?'warn':'ok'}">${nw} advertencias</span>`;
+  const label={error:'ERROR',warn:'AVISO',info:'INFO'};
+  let h='';
+  if(!ne&&!nw) h+=`<div class="msg"><span class="tag ok">OK</span><span>Sin errores. Tiempo estimado de ciclo: <b>${fmtT(PR.total)}</b> · Corte ${PR.cut.toFixed(0)} mm · Rápidos ${PR.rap.toFixed(0)} mm</span></div>`;
+  for(const x of m) h+=`<div class="msg" data-line="${x.line}"><span class="tag ${x.level}">${label[x.level]}</span><span class="ln">${x.line?'Línea '+x.line:'Programa'}</span><span>${x.msg}</span></div>`;
+  if(ne||nw) h+=`<div class="msg"><span class="tag info">INFO</span><span class="ln">Programa</span><span>Tiempo estimado: ${fmtT(PR.total)} · Corte ${PR.cut.toFixed(0)} mm · Rápidos ${PR.rap.toFixed(0)} mm</span></div>`;
+  box.innerHTML=h;
+}
+function gotoLine(n){
+  if(!n) return; const lines=code.value.split('\n'); let s=0; for(let i=0;i<n-1;i++) s+=lines[i].length+1;
+  code.focus(); code.setSelectionRange(s,s+lines[n-1].length);
+  code.scrollTop=Math.max(0,(n-1)*20-code.clientHeight/2);
+}
+function rebuild(keepView){
+  stop(); SET=readSettings(); hmInit(SET);
+  PR=parseProgram(code.value,SET);
+  SIM.i=0; SIM.t=0; lastLine=-1;
+  $('#tTot').textContent=fmtT(PR.total);
+  renderGutter(); renderMsgs(); ui();
+  if(!keepView) fit(); need=true;
+}
+
+let deb=null;
+code.addEventListener('input',()=>{ renderGutter(); clearTimeout(deb); deb=setTimeout(()=>rebuild(true),450); });
+code.addEventListener('scroll',()=>{ gutter.scrollTop=code.scrollTop; placeHL(false); });
+code.addEventListener('keydown',e=>{ if(e.key==='Tab'){ e.preventDefault(); const s=code.selectionStart; code.setRangeText('    ',s,code.selectionEnd,'end'); code.dispatchEvent(new Event('input')); } });
+$('#msgs').addEventListener('click',e=>{ const m=e.target.closest('.msg'); if(m&&+m.dataset.line) gotoLine(+m.dataset.line); });
+$('#exSel').addEventListener('change',e=>{ if(!e.target.value) return; code.value=EX[e.target.value]; e.target.value=''; code.scrollTop=0; rebuild(false); });
+['#stX','#stY','#stZ','#stOrigin','#tools','#rapidRate'].forEach(id=>$(id).addEventListener('change',()=>rebuild(false)));
+$('#btnPlay').onclick=()=>SIM.running?stop():play();
+$('#btnStep').onclick=stepLine;
+$('#btnReset').onclick=()=>{ stop(); seekTo(0); };
+$('#btnEnd').onclick=()=>{ stop(); if(PR) seekTo(PR.total+1); };
+$('#btnFit').onclick=fit;
+$$('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+['#optAll','#optStock','#optRapid'].forEach(id=>$(id).addEventListener('change',()=>need=true));
+let seeking=false;
+$('#seek').addEventListener('input',e=>{ seeking=true; stop(); if(PR) seekTo(PR.total*e.target.value/1000); seeking=false; });
+$('#btnOpen').onclick=()=>$('#fileIn').click();
+$('#fileIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ code.value=r.result; rebuild(false); }; r.readAsText(f); e.target.value=''; });
+$('#btnSave').onclick=()=>{ const m=code.value.match(/O(\d{1,5})/i); const name=(m?'O'+m[1]:'programa')+'.nc';
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain'})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); };
+
+/* interacción con el lienzo */
+const ptrs=new Map(); let pinch=null;
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey}); pinch=null; });
+cv.addEventListener('pointerup',e=>{ ptrs.delete(e.pointerId); pinch=null; });
+cv.addEventListener('pointercancel',e=>{ ptrs.delete(e.pointerId); pinch=null; });
+cv.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId); if(!p) return;
+  if(ptrs.size===2){
+    const [A,B]=[...ptrs.values()]; p.x=e.clientX; p.y=e.clientY;
+    const dist=Math.hypot(A.x-B.x,A.y-B.y), mx=(A.x+B.x)/2, my=(A.y+B.y)/2, r=cv.getBoundingClientRect();
+    if(pinch){ const f=dist/pinch.d; zoomAt(mx-r.left,my-r.top,f); V.ox+=mx-pinch.mx; V.oy+=my-pinch.my; }
+    pinch={d:dist,mx,my}; need=true; return;
+  }
+  const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+  if(p.b===2||p.b===1||p.sh){ V.ox+=dx; V.oy+=dy; }
+  else { V.yaw+=dx*0.008; V.pitch=Math.max(0,Math.min(Math.PI/2,V.pitch+dy*0.008)); $$('[data-view]').forEach(b=>b.classList.remove('on')); }
+  need=true;
+});
+function zoomAt(mx,my,f){ const ns=Math.max(0.05,Math.min(200,V.s*f)); f=ns/V.s; V.s=ns; V.ox=mx-(mx-V.ox)*f; V.oy=my-(my-V.oy)*f; }
+cv.addEventListener('wheel',e=>{ e.preventDefault(); const r=cv.getBoundingClientRect(); zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*0.0015)); need=true; },{passive:false});
+new ResizeObserver(resize).observe($('#view'));
+
+function loop(now){
+  if(SIM.running){
+    const dt=Math.min(0.1,(now-SIM.last)/1000); SIM.last=now;
+    advance(dt*(+$('#speed').value)); ui(); need=true;
+  }
+  if(need){ need=false; draw(); }
+  requestAnimationFrame(loop);
+}
+
+/* inicio */
+code.value=EX.contorno;
+resize();
+rebuild(false);
+requestAnimationFrame(loop);
+<\/script>
+</body>
+</html>
+</script>
+    <script>
+        (function () {
+            const frame = document.getElementById('simFrame');
+            const src = document.getElementById('simSource').textContent.replace(/<\\\/script>/g, '</' + 'script>');
+            frame.srcdoc = src;
+            function fitHeight() {
+                try {
+                    const d = frame.contentDocument;
+                    if (!d || !d.body || document.fullscreenElement === frame) return;
+                    frame.style.height = Math.ceil(d.body.getBoundingClientRect().height + 2) + 'px';
+                } catch (e) {}
+            }
+            frame.addEventListener('load', function () {
+                fitHeight();
+                try { new frame.contentWindow.ResizeObserver(fitHeight).observe(frame.contentDocument.body); } catch (e) {}
+            });
+            window.addEventListener('resize', fitHeight);
+            document.addEventListener('fullscreenchange', function () {
+                if (!document.fullscreenElement) setTimeout(fitHeight, 100);
+                else frame.style.height = '100%';
+            });
+            window.simFullscreen = function () {
+                if (frame.requestFullscreen) frame.requestFullscreen();
+                else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+            };
+        })();
     </script>
 </body>
 </html>
