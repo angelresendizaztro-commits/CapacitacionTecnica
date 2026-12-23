@@ -43,10 +43,11 @@
                     </div>
                 </div>
                 
-                <nav class="hidden md:flex whitespace-nowrap space-x-4 lg:space-x-6 text-[11px] lg:text-xs font-bold uppercase tracking-wider text-slate-300">
+                <nav class="hidden xl:flex whitespace-nowrap space-x-4 lg:space-x-6 text-[11px] lg:text-xs font-bold uppercase tracking-wider text-slate-300">
                     <a href="#inicio" class="hover:text-blue-400 transition">Inicio</a>
                     <a href="#temario" class="hover:text-blue-400 transition">Temario</a>
                     <a href="#simulador" class="hover:text-blue-400 transition">Simulador</a>
+                    <a href="cam.html" class="hover:text-blue-400 transition">CAM</a>
                     <a href="#galeria" class="hover:text-blue-400 transition">Galería</a>
                     <a href="#empresas" class="hover:text-blue-400 transition">Empresas</a>
                     <a href="#inscripcion" class="hover:text-blue-400 transition">Inscripción</a>
@@ -278,7 +279,10 @@
                 <h2 class="text-3xl sm:text-4xl font-black text-white uppercase tracking-wider mb-4">Simulador de Programas CNC</h2>
                 <p class="text-slate-400 text-sm sm:text-base">Escribe tu código G, detecta errores y observa la trayectoria de la herramienta en 3D antes de correr el programa en la máquina real.</p>
             </div>
-            <div class="flex justify-end mb-3">
+            <div class="flex flex-wrap justify-end gap-2 mb-3">
+                <a href="cam.html" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition">
+                    <i class="fa-solid fa-pen-ruler mr-2"></i> Programar una pieza con el CAM
+                </a>
                 <button type="button" onclick="simFullscreen()" class="inline-flex items-center px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition">
                     <i class="fa-solid fa-expand mr-2"></i> Pantalla completa
                 </button>
@@ -2380,7 +2384,16 @@ function loop(now){
   controls.update(); renderer.render(scene,camera);
   requestAnimationFrame(loop);
 }
-window.__sim={setMode,rebuild,seekTo,setRun,setCam,setDoors,get PR(){return PR;},SIM,JOG,jogMove,ui,get MACH(){return MACH;}};
+function simLoad(o){
+  if(MODE!=='vmc') setMode('vmc');
+  if(JOG.on) setRun('prog');
+  if(o.tools&&o.tools.length){ TOOLS.vmc.length=0; o.tools.forEach(t=>TOOLS.vmc.push({t:t.t,type:t.type,d:t.d})); }
+  if(o.stock){ $('#stX').value=o.stock.x; $('#stY').value=o.stock.y; $('#stZ').value=o.stock.z; $('#stOrigin').value=o.stock.origin==='c'?'c':'ll'; if(o.stock.vise) $('#stVise').value=o.stock.vise; }
+  code.value=o.code||''; code.scrollTop=0; PROGS.vmc=code.value;
+  if(MACH) MACH.toolKey=null;
+  renderTools(); fillJogTools(); renderGutter(); CAM.name='maquina'; rebuild(false);
+}
+window.__sim={load:simLoad,setMode,rebuild,seekTo,setRun,setCam,setDoors,get PR(){return PR;},SIM,JOG,jogMove,ui,get MACH(){return MACH;}};
 
 code.value=PROGS.vmc; renderTools(); renderExamples(); resize(); rebuild(false); setCam('maquina',true);
 $('#loading').style.display='none';
