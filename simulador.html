@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simulador CNC 3D | Capacitación Técnica</title>
+<style>
+:root{--bg:#0b1329;--panel:#0f1e38;--panel2:#132a4a;--line:#1e3557;--text:#e6ebf0;--muted:#94a3b8;
+  --accent:#3b82f6;--accent2:#60a5fa;--ok:#34d399;--err:#f87171;--warn:#fbbf24;--info:#60a5fa;
+  --feed:#22d3ee;--rapid:#ff6b4a;--mono:Consolas,"Cascadia Mono","Courier New",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#0a192f}
+header .logo{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;color:var(--accent2);font-weight:800;font-size:12px}
+header h1{font-size:17px;margin:0;font-weight:700}
+header p{margin:0;color:var(--muted);font-size:12.5px}
+.wrap{padding:0}
+.en-cam .wrap{padding:10px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.topbar .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.seg{display:inline-flex;background:#070d1d;border:1px solid #24406a;border-radius:10px;padding:3px;gap:3px}
+.seg button{background:transparent;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;color:#cbd5e1;font-weight:700;display:flex;gap:8px;align-items:center}
+.seg button.on{background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+.topbar .desc{color:var(--muted);font-size:12.5px}
+main{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.card-h h2{font-size:12.5px;margin:0;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700}
+.left{display:flex;flex-direction:column;gap:14px;min-height:0}
+.btn{background:#16294a;border:1px solid #24406a;border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#1d3560}
+.btn.pri{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.btn.pri:hover{background:#1d4ed8}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.on{background:#172554;border-color:var(--accent);color:var(--accent2)}
+select{background:#16294a;border:1px solid #24406a;border-radius:8px;padding:5px 8px}
+.editor{position:relative;display:flex;height:400px;font-family:var(--mono);font-size:13.5px;line-height:20px;background:#070d1d}
+.gutter{width:44px;flex:none;overflow:hidden;text-align:right;color:#4b5b72;padding:8px 8px 8px 0;user-select:none;border-right:1px solid var(--line);background:#0a1428}
+.gutter div{height:20px}
+.gutter .e{color:var(--err);font-weight:700}
+.gutter .w{color:var(--warn);font-weight:700}
+.code-wrap{position:relative;flex:1;min-width:0}
+.hl{position:absolute;left:0;right:0;height:20px;background:rgba(59,130,246,.2);border-left:3px solid var(--accent);pointer-events:none;display:none}
+textarea#code{position:absolute;inset:0;width:100%;height:100%;resize:none;border:0;outline:0;background:transparent;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:20px;white-space:pre;overflow:auto;color:#dfe7ee;tab-size:4}
+.msgs{max-height:210px;overflow:auto;padding:6px 0}
+.msg{display:flex;gap:8px;padding:5px 12px;cursor:pointer;font-size:13px;align-items:flex-start}
+.msg:hover{background:#132a4a}
+.msg .tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;flex:none;margin-top:1px}
+.msg .ln{color:var(--muted);font-family:var(--mono);flex:none;min-width:58px}
+.tag.error{background:rgba(248,113,113,.18);color:var(--err)}
+.tag.warn{background:rgba(251,191,36,.16);color:var(--warn)}
+.tag.info{background:rgba(96,165,250,.15);color:var(--info)}
+.tag.ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.counts{margin-left:auto;display:flex;gap:6px}
+details{border-top:1px solid var(--line)}
+details summary{padding:9px 12px;cursor:pointer;color:#cbd5e1;font-size:13px;font-weight:600}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:4px 12px 12px}
+.settings label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.settings input,.settings select{background:#070d1d;border:1px solid #24406a;border-radius:6px;padding:5px 7px;width:100%}
+.settings .full{grid-column:1/-1}
+table.tt{width:calc(100% - 24px);margin:2px 12px 8px;border-collapse:collapse;font-size:12.5px}
+table.tt th{color:var(--muted);font-weight:600;text-align:left;padding:4px 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+table.tt td{padding:3px 4px}
+table.tt input,table.tt select{background:#070d1d;border:1px solid #24406a;border-radius:6px;padding:4px 6px;width:100%}
+table.tt td:first-child{width:52px}
+table.tt td.dv{width:104px}
+table.tt td.dv div{display:flex;align-items:center;gap:4px}
+table.tt td.dv span{color:var(--muted);font-size:11px;white-space:nowrap}
+table.tt .x{background:none;border:0;color:#64748b;cursor:pointer;font-size:14px}
+table.tt .x:hover{color:var(--err)}
+.tools-foot{padding:0 12px 12px;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}
+.ref{padding:2px 12px 12px;font-size:12.5px;color:#c3ccd5;columns:2;column-gap:18px}
+.ref div{break-inside:avoid;margin-bottom:3px}
+.ref b{font-family:var(--mono);color:var(--accent2);display:inline-block;min-width:64px}
+.view{position:relative;flex:1;min-height:460px;background:radial-gradient(ellipse at 50% 35%,#13284a,#070d1d)}
+canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas#cv:active{cursor:grabbing}
+.hud{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:calc(100% - 20px)}
+.badge{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:rgba(5,10,22,.8);border:1px solid #24406a;color:#cbd5e1;display:flex;gap:8px;align-items:center;width:max-content;max-width:100%}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:#475569;flex:none}
+.badge.on .dot{background:#34d399;box-shadow:0 0 8px #34d399}
+.badge.cool.on{border-color:#0ea5e9;color:#bae6fd}
+.badge.cool.on .dot{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.badge.alarm{border-color:#f87171;color:#fee2e2;animation:blink .9s steps(2) infinite}
+.badge.alarm .dot{background:#f87171;box-shadow:0 0 8px #f87171}
+@keyframes blink{50%{background:rgba(127,29,29,.9)}}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;gap:14px;font-size:12px;color:var(--muted);background:rgba(7,13,29,.75);padding:5px 10px;border-radius:8px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:5px}
+.hint{position:absolute;right:12px;bottom:10px;font-size:11.5px;color:#64748b;background:rgba(7,13,29,.75);padding:5px 9px;border-radius:8px}
+.dro{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.axis{background:#050a16;border:1px solid #24406a;border-radius:8px;padding:6px 10px;display:flex;align-items:baseline;gap:8px}
+.axis span{color:var(--muted);font-weight:700;white-space:nowrap}
+.axis b{font-family:var(--mono);font-size:20px;color:#7dffb2;margin-left:auto;font-weight:500}
+.state{font-family:var(--mono);font-size:12.2px;color:#c3ccd5;line-height:1.55;background:#050a16;border:1px solid #24406a;border-radius:8px;padding:5px 10px}
+.state em{font-style:normal;color:var(--accent2)}
+.timeline{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.timeline input[type=range]{flex:1;accent-color:var(--accent)}
+.timeline .t{font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ctrl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.views{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.chk{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);cursor:pointer}
+body.lathe .only-vmc{display:none!important}
+body:not(.lathe) .only-lathe{display:none!important}
+footer{padding:4px 18px 16px;color:#5f6a76;font-size:12px;text-align:center}
+@media (max-width:980px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .card,.left{min-width:0}
+  .editor{height:300px}
+  .view{min-height:380px}
+  .dro{grid-template-columns:repeat(3,1fr)}
+  .dro .state{grid-column:1/-1}
+  .axis b{font-size:16px}
+  .ref{columns:1}
+  .hint{display:none}
+}
+@media (max-width:520px){.wrap{padding:8px}table.tt td.dv{width:78px}table.tt td:first-child{width:42px}table.tt select{font-size:12px;padding:4px 2px}table.tt td.dv span{display:none}.ctrl .btn{padding:6px 8px}.dro{gap:6px;padding:8px}.axis{padding:5px 7px}.axis b{font-size:14px}.seg button{padding:7px 10px}.legend{display:none}}
+.seg.sm button{padding:6px 12px;font-size:13px}
+.cams{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.cams .btn.on{background:#172554;border-color:var(--accent);color:var(--accent2)}
+.btn.door{background:#0c4a6e;border-color:#0ea5e9}
+.view{min-height:520px;background:#0b1329}
+canvas#cv{cursor:grab}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(127,29,29,.94);border:1px solid #f87171;color:#fee2e2;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80%;text-align:center;z-index:3}
+.toast.show{opacity:1}.toast.info{background:rgba(23,37,84,.94);border-color:#3b82f6;color:#dbeafe}
+#jogPanel{display:none;gap:18px;padding:12px 14px;border-top:1px solid var(--line);background:#0c1a33;flex-wrap:wrap;align-items:flex-start}
+body.jogmode #jogPanel{display:flex}
+body.jogmode .only-prog{display:none!important}
+.jog-col{display:flex;flex-direction:column;gap:8px;min-width:120px}
+.jog-col.jhelp{font-size:12px;color:var(--muted);max-width:220px;line-height:1.5}
+.jlbl{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.pad{position:relative;width:136px;height:136px;border-radius:50%;background:radial-gradient(circle,#1b3460,#070d1d 72%);border:2px solid #24406a;touch-action:none;cursor:grab;box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#93c5fd,#1d4ed8 60%,#172554);box-shadow:0 5px 14px rgba(0,0,0,.55);pointer-events:none;transition:transform .05s}
+.pad .pl{position:absolute;font-size:10.5px;font-weight:800;color:#94a3b8;pointer-events:none}
+.pl2{font-size:11px;font-weight:800;color:#94a3b8}
+.vr{writing-mode:vertical-lr;direction:rtl;height:110px;width:30px;accent-color:var(--accent);touch-action:none}
+.axbtns{display:grid;grid-template-columns:repeat(2,58px);gap:6px}
+.axbtns button{padding:8px 0;font-weight:800;font-family:var(--mono);font-size:14px;touch-action:none;user-select:none}
+.jogp label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.jogp select,.jogp input{background:#070d1d;border:1px solid #24406a;border-radius:6px;padding:5px 6px}
+.btn.act{background:#065f46;border-color:#34d399;color:#d1fae5}
+.btn.cool-act{background:#075985;border-color:#38bdf8;color:#e0f2fe}
+@media (max-width:980px){.view{min-height:420px}.cams{margin-left:0}}
+@media (max-width:520px){.view{min-height:340px}#jogPanel{gap:12px;padding:10px}.jog-col.jhelp{display:none}}
+
+.tbtn{padding:5px 12px;font-weight:700;font-size:13px}
+.tbtn.play{background:#2563eb;border-color:#2563eb;color:#fff}
+.tbtn.play.on{background:#16a34a;border-color:#22c55e}
+.tbtn.on:not(.play){background:#172554;border-color:var(--accent);color:var(--accent2)}
+@media (max-width:520px){.tbtn{padding:5px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+  <span class="lbl">Máquina</span>
+  <div class="seg" id="machSeg">
+    <button data-mode="vmc" class="on">▦ Fresadora VMC</button>
+    <button data-mode="lathe">◎ Torno CNC</button>
+  </div>
+  <span class="desc only-vmc">Centro de maquinado vertical 3 ejes · la mesa se mueve en X/Y y el cabezal en Z</span>
+  <span class="desc only-lathe">Torno 2 ejes · la torreta se mueve en X (diámetro) y Z · la barra gira en el chuck</span>
+</div>
+<main>
+  <section class="left">
+    <div class="card">
+      <div class="card-h">
+        <h2>Programa</h2>
+        <select id="exSel" title="Programas de ejemplo"></select>
+        <span style="flex:1"></span>
+        <button class="btn sm" id="btnOpen" title="Abrir archivo .nc / .txt">Abrir</button>
+        <button class="btn sm" id="btnSave" title="Descargar programa">Descargar</button>
+        <input type="file" id="fileIn" accept=".nc,.txt,.tap,.gcode,.ngc,.cnc" hidden>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter"></div>
+        <div class="code-wrap">
+          <div class="hl" id="hl"></div>
+          <textarea id="code" spellcheck="false" wrap="off" autocapitalize="characters"></textarea>
+        </div>
+      </div>
+      <div class="card-h" style="border-top:1px solid var(--line)">
+        <h2>Verificación</h2>
+        <div class="counts" id="counts"></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <details open>
+        <summary>🛠 Herramientas</summary>
+        <table class="tt">
+          <thead><tr><th>T</th><th>Tipo</th><th>Medida (mm)</th><th></th></tr></thead>
+          <tbody id="toolRows"></tbody>
+        </table>
+        <div class="tools-foot"><button class="btn sm" id="addTool">+ Agregar herramienta</button>
+          <span class="only-vmc">Se carga con <b>T1 M06</b></span><span class="only-lathe">Se llama con <b>T0101</b></span></div>
+      </details>
+      <details>
+        <summary>⚙ Material y sujeción</summary>
+        <div class="settings only-vmc">
+          <label>Largo X (mm)<input id="stX" type="number" value="100" min="1" max="400"></label>
+          <label>Ancho Y (mm)<input id="stY" type="number" value="80" min="1" max="300"></label>
+          <label>Espesor Z (mm)<input id="stZ" type="number" value="20" min="2" max="120"></label>
+          <label>Sobresale de la prensa (mm)<input id="stVise" type="number" value="10" min="1"></label>
+          <label class="full">Cero pieza (G54)
+            <select id="stOrigin">
+              <option value="ll">Esquina inferior izquierda, cara superior</option>
+              <option value="c">Centro, cara superior</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings only-lathe">
+          <label>Diámetro de la barra (mm)<input id="stD" type="number" value="50" min="2" max="200"></label>
+          <label>Sobresale del chuck (mm)<input id="stL" type="number" value="80" min="5" max="300"></label>
+          <label>Sobrematerial en la cara (mm)<input id="stF" type="number" value="1" min="0" step="0.1"></label>
+          <label>Cero pieza<input value="Centro de la cara frontal (X0 Z0)" disabled></label>
+        </div>
+        <div class="settings">
+          <label>Avance rápido G00 (mm/min)<input id="rapidRate" type="number" value="10000" min="100"></label>
+        </div>
+      </details>
+      <details>
+        <summary>📘 Códigos soportados</summary>
+        <div class="ref only-vmc">
+          <div><b>G00</b>Posicionamiento rápido</div>
+          <div><b>G01</b>Interpolación lineal (requiere F)</div>
+          <div><b>G02/G03</b>Arco horario / antihorario (R o I,J)</div>
+          <div><b>G04 P</b>Pausa (segundos)</div>
+          <div><b>G17</b>Plano XY</div>
+          <div><b>G20/G21</b>Pulgadas / milímetros</div>
+          <div><b>G28</b>Regreso a home</div>
+          <div><b>G40-42</b>Compensación (no se simula)</div>
+          <div><b>G43 H</b>Compensación de longitud</div>
+          <div><b>G54-59</b>Sistema de coordenadas</div>
+          <div><b>G73/G83</b>Barrenado con picoteo (Q)</div>
+          <div><b>G81/G82</b>Barrenado simple / con pausa</div>
+          <div><b>G84</b>Machuelado (F = S × paso)</div>
+          <div><b>G85/G89</b>Rimado / mandrinado</div>
+          <div><b>G80</b>Cancela ciclo fijo</div>
+          <div><b>G90/G91</b>Absoluto / incremental</div>
+          <div><b>G98/G99</b>Retorno a nivel inicial / R</div>
+          <div><b>M03/M04/M05</b>Husillo CW / CCW / paro</div>
+          <div><b>T_ M06</b>Cambio de herramienta</div>
+          <div><b>M08/M09</b>Refrigerante on / off</div>
+          <div><b>M00/M01</b>Paro / paro opcional</div>
+          <div><b>M30</b>Fin de programa</div>
+        </div>
+        <div class="ref only-lathe">
+          <div><b>G00/G01</b>Rápido / lineal (X en diámetro)</div>
+          <div><b>U / W</b>Incremental en X / Z</div>
+          <div><b>G02/G03</b>Arcos (R o I,K)</div>
+          <div><b>G04 P</b>Pausa (segundos)</div>
+          <div><b>G20/G21</b>Pulgadas / milímetros</div>
+          <div><b>G28 U0 W0</b>Regreso a home</div>
+          <div><b>G50 S</b>Límite de RPM</div>
+          <div><b>G96/G97</b>Vel. de corte constante / RPM</div>
+          <div><b>G98/G99</b>Avance mm/min / mm/rev</div>
+          <div><b>G70</b>Ciclo de acabado (P Q)</div>
+          <div><b>G71</b>Desbaste exterior (P Q U W D F)</div>
+          <div><b>G90</b>Ciclo de cilindrado</div>
+          <div><b>G92</b>Ciclo de roscado simple</div>
+          <div><b>G94</b>Ciclo de careado</div>
+          <div><b>G81/G83</b>Barrenado al centro (Z R Q)</div>
+          <div><b>G80</b>Cancela ciclo</div>
+          <div><b>T0101</b>Herramienta + corrector</div>
+          <div><b>M03/M04/M05</b>Husillo</div>
+          <div><b>M08/M09</b>Refrigerante</div>
+          <div><b>M30</b>Fin de programa</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <div class="seg sm" id="runSeg">
+        <button data-run="prog" class="on">▶ Programa</button>
+        <button data-run="jog">🕹 Manual (JOG)</button>
+      </div>
+      <div class="ctrl only-prog">
+        <button class="btn pri" id="btnPlay">▶ Simular</button>
+        <button class="btn" id="btnStep" title="Ejecutar una línea">⏭ Línea</button>
+        <button class="btn" id="btnReset" title="Reiniciar">⟲</button>
+        <button class="btn" id="btnEnd" title="Ir al final">⏩</button>
+        <select id="speed" title="Velocidad de simulación">
+          <option value="1">x1</option><option value="2">x2</option><option value="5">x5</option>
+          <option value="10" selected>x10</option><option value="25">x25</option><option value="50">x50</option><option value="100">x100</option>
+        </select>
+      </div>
+    </div>
+    <div class="card-h" style="background:var(--panel);gap:12px">
+      <label class="chk"><input type="checkbox" id="optAll" checked> Trayectoria</label>
+      <label class="chk"><input type="checkbox" id="optRapid" checked> Rápidos</label>
+      <label class="chk"><input type="checkbox" id="optFx" checked> Viruta y refrigerante</label>
+      <label class="chk"><input type="checkbox" id="optEnc" checked> Gabinete</label>
+      <div class="cams">
+        <button class="btn sm" data-cam="maquina">Máquina</button>
+        <button class="btn sm" data-cam="interior">Interior</button>
+        <button class="btn sm" data-cam="pieza">Pieza</button>
+        <button class="btn sm only-vmc" data-cam="superior">Superior</button>
+        <button class="btn sm only-lathe" data-cam="frontal">Frontal</button>
+        <button class="btn sm door" id="btnDoors">🚪 Cerrar puertas</button>
+      </div>
+    </div>
+    <div class="view" id="view">
+      <canvas id="cv"></canvas>
+      <div class="loading" id="loading">Cargando máquina 3D…</div>
+      <div class="hud">
+        <div class="badge" id="bTool"><span class="dot"></span><span>Sin herramienta</span></div>
+        <div class="badge" id="bSpin"><span class="dot"></span><span>Husillo apagado</span></div>
+        <div class="badge cool" id="bCool"><span class="dot"></span><span>Refrigerante OFF</span></div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="legend"><span><i style="border-color:var(--feed)"></i>Corte</span><span><i style="border-color:var(--rapid);border-top-style:dashed"></i>Rápido G00</span></div>
+      <div class="hint">Arrastra: girar · Rueda: zoom · Clic derecho: mover</div>
+    </div>
+    <div class="jogp" id="jogPanel">
+      <div class="jog-col">
+        <div class="jlbl">Joystick</div>
+        <div class="pad" id="pad"><div class="knob" id="knob"></div>
+          <span class="pl" style="top:4px;left:50%;transform:translateX(-50%)" id="padN">Y+</span>
+          <span class="pl" style="bottom:4px;left:50%;transform:translateX(-50%)" id="padS">Y−</span>
+          <span class="pl" style="left:6px;top:50%;transform:translateY(-50%)" id="padW">X−</span>
+          <span class="pl" style="right:6px;top:50%;transform:translateY(-50%)" id="padE">X+</span>
+        </div>
+      </div>
+      <div class="jog-col only-vmc" style="min-width:52px;align-items:center">
+        <div class="jlbl">Z</div>
+        <span class="pl2">Z+</span>
+        <input type="range" class="vr" id="zJog" min="-1" max="1" step="0.01" value="0">
+        <span class="pl2">Z−</span>
+      </div>
+      <div class="jog-col">
+        <div class="jlbl">Ejes</div>
+        <div class="axbtns">
+          <button class="btn" data-ax="0" data-dir="-1">X−</button><button class="btn" data-ax="0" data-dir="1">X+</button>
+          <button class="btn only-vmc" data-ax="1" data-dir="-1">Y−</button><button class="btn only-vmc" data-ax="1" data-dir="1">Y+</button>
+          <button class="btn" data-ax="2" data-dir="-1">Z−</button><button class="btn" data-ax="2" data-dir="1">Z+</button>
+        </div>
+        <label>Incremento
+          <select id="jStep"><option value="0">Continuo (mantener)</option><option value="0.01">0.01 mm</option><option value="0.1">0.1 mm</option><option value="1" selected>1 mm</option><option value="10">10 mm</option></select>
+        </label>
+        <label>Velocidad de avance
+          <select id="jFeed"><option value="100">100 mm/min</option><option value="500">500 mm/min</option><option value="1000" selected>1000 mm/min</option><option value="2500">2500 mm/min</option><option value="5000">5000 mm/min</option></select>
+        </label>
+      </div>
+      <div class="jog-col">
+        <div class="jlbl">Funciones</div>
+        <label>Herramienta<select id="jTool"></select></label>
+        <label>RPM<input id="jRpm" type="number" value="1200" min="50" max="12000" step="50"></label>
+        <button class="btn" id="jSpin">↻ Husillo M03</button>
+        <button class="btn" id="jCool">💧 Refrigerante M08</button>
+        <button class="btn" id="jHome">⌂ Home</button>
+      </div>
+      <div class="jog-col jhelp">
+        <div class="jlbl">Teclado</div>
+        <div class="only-vmc">← → eje X<br>↑ ↓ eje Y<br>RePág / AvPág eje Z</div>
+        <div class="only-lathe">← → eje Z<br>↑ ↓ eje X</div>
+        <div style="margin-top:6px">Si tocas el material con el husillo apagado, la máquina se detiene (choque).</div>
+      </div>
+    </div>
+    <div class="timeline only-prog">
+      <button class="btn tbtn play" id="tPlay" title="Simular">▶ Simular</button>
+      <button class="btn tbtn on" id="tPause" title="Pausa">❚❚ Pausa</button>
+      <span class="t" id="tNow">00:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0">
+      <span class="t" id="tTot">00:00</span>
+    </div>
+    <div class="dro">
+      <div class="axis"><span id="l1">X</span><b id="d1">0.000</b></div>
+      <div class="axis"><span id="l2">Y</span><b id="d2">0.000</b></div>
+      <div class="axis"><span id="l3">Z</span><b id="d3">0.000</b></div>
+      <div class="state" id="dState">—</div>
+    </div>
+  </section>
+</main>
+</div>
+
+
+<script type="module" src="js/simulador.js"></script>
+</body>
+</html>
